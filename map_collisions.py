@@ -19,7 +19,7 @@ COLLISION_CSV = f"{DATA_DIR}/dft-road-casualty-statistics-collision-1979-latest-
 CASUALTY_CSV  = f"{DATA_DIR}/dft-road-casualty-statistics-casualty-1979-latest-published-year.csv"
 VEHICLE_CSV   = f"{DATA_DIR}/dft-road-casualty-statistics-vehicle-1979-latest-published-year.csv"
 REGION_GEOJSON = "region.geojson"
-OUTPUT_HTML = "collisions.html"
+OUTPUT_HTML = "index.html"
 
 SEVERITY_LABEL = {1: "Fatal", 2: "Serious", 3: "Slight"}
 SEVERITY_COLOR = {1: "#d62728", 2: "#ff7f0e", 3: "#1f77b4"}
