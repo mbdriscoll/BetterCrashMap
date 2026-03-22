@@ -381,6 +381,9 @@ cas_detail = casualties[cas_detail_cols].rename(columns={
 cas_detail_html = cas_detail.to_html(index=False, classes="crash-table", border=0, na_rep="")
 
 # ── Write combined HTML ────────────────────────────────────────────────────────
+year_min = int(collisions["collision_year"].min())
+year_max = int(collisions["collision_year"].max())
+
 summary = (
     f"{len(collisions)} collisions  |  "
     f"{int(collisions['Fatal'].sum())} fatal  |  "
@@ -397,7 +400,8 @@ html = f"""<!DOCTYPE html>
   body {{ font-family: sans-serif; margin: 0; padding: 0; background: #f5f5f5; }}
   h1   {{ margin: 16px 20px 4px; font-size: 1.4em; }}
   h2   {{ margin: 24px 20px 8px; font-size: 1.1em; }}
-  p.summary {{ margin: 0 20px 12px; color: #555; }}
+  p.summary {{ margin: 0 20px 4px; color: #555; }}
+  p.citation {{ margin: 0 20px 12px; font-size: 0.8em; color: #888; }}
   #map-wrap {{ margin: 0 20px 20px; border-radius: 8px; overflow: hidden;
                box-shadow: 0 2px 8px rgba(0,0,0,.2); }}
   .table-wrap {{ margin: 0 20px 32px; overflow-x: auto; }}
@@ -429,6 +433,7 @@ html = f"""<!DOCTYPE html>
 <body>
 <h1>Road Collisions with Casualties in Region</h1>
 <p class="summary">{summary}</p>
+<p class="citation">Data: <a href="https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data" target="_blank">UK Dept for Transport Road Safety Data</a>, {year_min}–{year_max}. Open Government Licence v3.0.</p>
 <div id="map-wrap">{map_html}</div>
 
 <h2>Car Collisions Over Time</h2>
